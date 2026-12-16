@@ -7,7 +7,7 @@ def load_model(model_size: str = "base.en") -> WhisperModel:
     return model
 
 
-def transcribe(model, audio: np.ndarray) -> str:
+def transcribe(model, audio: np.ndarray | str) -> str:
     segments, _ = model.transcribe(audio, beam_size=5)
     text = []
     for seg in segments:
