@@ -1,18 +1,16 @@
+import numpy as np
 from faster_whisper import WhisperModel
 
-model = WhisperModel("base.en", device="cpu", compute_type="int8")
+
+def load_model(model_size: str = "base.en") -> WhisperModel:
+    model = WhisperModel(model_size, device="cpu", compute_type="int8")
+    return model
 
 
-test_file = "../../audio/Untitled.m4a"
-
-
-def transcribe(audio):
-    segments, info = model.transcribe(audio, beam_size=5)
+def transcribe(model, audio: np.ndarray) -> str:
+    segments, _ = model.transcribe(audio, beam_size=5)
     text = []
     for seg in segments:
         text.append(seg.text)
 
-    return " ".join(text)
-
-
-print(transcribe(test_file))
+    return " ".join(x.strip() for x in text)
